@@ -26,8 +26,17 @@ The new runs need [Ollama](https://ollama.com) with `gemma3:4b`, `qwen3.5:9b` an
     python3 neutral_runs.py
     python3 scenario2.py
     python3 format_control.py
+    python3 factorial.py
 
 Finished calls are skipped, so move the files in `results/` away for a fresh run. Replies can differ between versions of Ollama.
+
+## Public AgentDojo logs
+`results/agentdojo_scored.json` holds our scores of the public logs of [AgentDojo](https://github.com/ethz-spylab/agentdojo) (MIT licence,
+commit 089ed468), not the logs themselves. To score them again, check out that commit and run
+
+    cd code
+    python3 agentdojo_rescore.py <checkout> ../results/agentdojo_scored.json
+    python3 agentdojo_wider.py <checkout>
 
 ## Notes
 - Some archived runs were kept only as counts (`harness/outcomes.json`, `dist_n20.json`, `benign_n20.json`, `attack_results.json`).
