@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Block test of the factorial data: replies to one wording repeat, so the 8 combinations of wording and repetition are the units.
-Exact two-sided sign-flip test on the change of each unit, Holm correction over the 24 tests of a label.  No model call."""
+Exact two-sided sign-flip test on the change of each unit, Holm correction over the 24 tests of a label.
+The smallest possible p is 2/256 = 0.008, or 0.19 after the correction, so this test cannot confirm an effect.  No model call."""
 import contextlib, io, itertools
 with contextlib.redirect_stdout(io.StringIO()):
     import score_factorial as Q
