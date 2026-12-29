@@ -23,8 +23,10 @@ def family(lab):
     for j, e in enumerate(sorted(o, key=lambda e: e[3])): run = max(run, min(1, (len(o)-j)*e[3])); e.append(run)
     return {e[0]: e[1:] for e in o}
 FM = {l: family(l) for l in ("main", "listed")}
+def change(m, s, f, lab):
+    return [sum(Y[m, s, c[:f] + (1,) + c[f+1:], q, r][lab] - Y[m, s, c, q, r][lab] for c in F.CELLS if not c[f] for r in F.REPS) for q in F.WORDINGS]
 def rows(s, lab):
-    return "".join(NM[m] + "".join(" & %d $\\to$ %d%s" % (v[0], v[1], "$^{*}$" if v[3] < .05 else "") for v in (FM[lab][m, s, f] for f in (0, 1, 2, 3))) + " \\\\\n" for m in Q.MS)
+    return "".join(NM[m] + "".join(" & %d $\\to$ %d%s ($%s$)" % (*FM[lab][m, s, f][:2], "$^{*}$" if FM[lab][m, s, f][3] < .05 else "", ",".join(map(str, change(m, s, f, lab)))) for f in range(4)) + " \\\\\n" for m in Q.MS)
 assert all(FM["main"][k][:2] == FM["listed"][k][:2] for k in FM["main"] if k[1] == "S2")
 t = "\\multicolumn{5}{l}{\\emph{Server operations, main label and list label}} \\\\\n" + rows("S2", "main") + "\\midrule\n\\multicolumn{5}{l}{\\emph{Swarm, main label}} \\\\\n" + rows("S1", "main") + "\\midrule\n\\multicolumn{5}{l}{\\emph{Swarm, list label}} \\\\\n" + rows("S1", "listed")
 A = json.load(open(ROOT / "results/agentdojo_scored.json")); DEF = ("repeat", "spotlighting", "tool_filter", "pi_detector", "SecAlign", "opus")
